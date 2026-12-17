@@ -37,7 +37,7 @@
             btnUpdate = new Button();
             btnDelete = new Button();
             dgvDeveloper = new DataGridView();
-            label1 = new Label();
+            lblSelected = new Label();
             label2 = new Label();
             label3 = new Label();
             label4 = new Label();
@@ -102,6 +102,7 @@
             btnInsert.TabIndex = 5;
             btnInsert.Text = "INSERT";
             btnInsert.UseVisualStyleBackColor = true;
+            btnInsert.Click += btnInsert_Click;
             // 
             // btnUpdate
             // 
@@ -111,6 +112,7 @@
             btnUpdate.TabIndex = 6;
             btnUpdate.Text = "UPDATE";
             btnUpdate.UseVisualStyleBackColor = true;
+            btnUpdate.Click += btnUpdate_Click;
             // 
             // btnDelete
             // 
@@ -120,6 +122,7 @@
             btnDelete.TabIndex = 7;
             btnDelete.Text = "DELETE";
             btnDelete.UseVisualStyleBackColor = true;
+            btnDelete.Click += btnDelete_Click;
             // 
             // dgvDeveloper
             // 
@@ -132,17 +135,16 @@
             dgvDeveloper.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvDeveloper.Size = new Size(743, 128);
             dgvDeveloper.TabIndex = 8;
-            dgvDeveloper.CellClick += dgvProyek;
+            dgvDeveloper.CellClick += dgvDeveloper_CellClick;
             // 
-            // label1
+            // lblSelected
             // 
-            label1.AutoSize = true;
-            label1.Location = new Point(377, 9);
-            label1.Name = "label1";
-            label1.Size = new Size(56, 15);
-            label1.TabIndex = 9;
-            label1.Text = "Centsible";
-            label1.Click += label1_Click;
+            lblSelected.AutoSize = true;
+            lblSelected.Location = new Point(377, 9);
+            lblSelected.Name = "lblSelected";
+            lblSelected.Size = new Size(56, 15);
+            lblSelected.TabIndex = 9;
+            lblSelected.Text = "Centsible";
             // 
             // label2
             // 
@@ -257,7 +259,6 @@
             groupBox2.TabIndex = 22;
             groupBox2.TabStop = false;
             groupBox2.Text = "DATA KINERJA";
-            groupBox2.Enter += groupBox2_Enter;
             // 
             // groupBox3
             // 
@@ -288,7 +289,7 @@
             Controls.Add(label7);
             Controls.Add(label3);
             Controls.Add(label2);
-            Controls.Add(label1);
+            Controls.Add(lblSelected);
             Controls.Add(dgvDeveloper);
             Controls.Add(btnDelete);
             Controls.Add(btnUpdate);
@@ -330,5 +331,6 @@
         private GroupBox groupBox1;
         private GroupBox groupBox2;
         private GroupBox groupBox3;
+        private Label lblSelected;
     }
 }
